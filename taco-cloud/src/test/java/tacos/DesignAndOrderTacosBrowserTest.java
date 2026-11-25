@@ -93,9 +93,10 @@ public class DesignAndOrderTacosBrowserTest {
 
     WebElement wrapGroup = browser.findElement(By.cssSelector("div.ingredient-group#wraps"));
     List<WebElement> wraps = wrapGroup.findElements(By.tagName("div"));
-    assertThat(wraps.size()).isEqualTo(2);
+    assertThat(wraps.size()).isEqualTo(3);
     assertIngredient(wrapGroup, 0, "FLTO", "Flour Tortilla");
     assertIngredient(wrapGroup, 1, "COTO", "Corn Tortilla");
+    assertIngredient(wrapGroup, 2, "WWTO", "Whole Wheat Tortilla");
 
     WebElement proteinGroup = browser.findElement(By.cssSelector("div.ingredient-group#proteins"));
     List<WebElement> proteins = proteinGroup.findElements(By.tagName("div"));
@@ -121,7 +122,6 @@ public class DesignAndOrderTacosBrowserTest {
     assertIngredient(sauceGroup, 0, "SLSA", "Salsa");
     assertIngredient(sauceGroup, 1, "SRCR", "Sour Cream");
   }
-
 
   private void fillInAndSubmitOrderForm() {
     assertThat(browser.getCurrentUrl()).startsWith(orderDetailsPageUrl());
@@ -153,8 +153,7 @@ public class DesignAndOrderTacosBrowserTest {
         "Zip code is required",
         "Not a valid credit card number",
         "Must be formatted MM/YY",
-        "Invalid CVV"
-        );
+        "Invalid CVV");
   }
 
   private List<String> getValidationErrorTexts() {
@@ -185,8 +184,7 @@ public class DesignAndOrderTacosBrowserTest {
         "Please correct the problems below and resubmit.",
         "Not a valid credit card number",
         "Must be formatted MM/YY",
-        "Invalid CVV"
-        );
+        "Invalid CVV");
   }
 
   private void fillField(String fieldName, String value) {
@@ -196,7 +194,7 @@ public class DesignAndOrderTacosBrowserTest {
   }
 
   private void assertIngredient(WebElement ingredientGroup,
-                                int ingredientIdx, String id, String name) {
+      int ingredientIdx, String id, String name) {
     List<WebElement> proteins = ingredientGroup.findElements(By.tagName("div"));
     WebElement ingredient = proteins.get(ingredientIdx);
     assertThat(
@@ -216,7 +214,6 @@ public class DesignAndOrderTacosBrowserTest {
     assertThat(browser.getCurrentUrl()).startsWith(orderDetailsPageUrl());
     browser.findElement(By.cssSelector("a[id='another']")).click();
   }
-
 
   //
   // URL helper methods
