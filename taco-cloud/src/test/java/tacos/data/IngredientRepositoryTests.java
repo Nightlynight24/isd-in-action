@@ -28,11 +28,7 @@ public class IngredientRepositoryTests {
     Optional<Ingredient> flto = ingredientRepo.findById("FLTO");
     assertThat(flto.isPresent()).isTrue();
     assertThat(flto.get()).isEqualTo(new Ingredient("FLTO", "Flour Tortilla", Type.WRAP, new BigDecimal("1.50")));
-<<<<<<< HEAD
 
-=======
-    
->>>>>>> a3a44c001c9401a2dcd2b041b1e0944a7139bdf9
     Optional<Ingredient> xxxx = ingredientRepo.findById("XXXX");
     assertThat(xxxx.isEmpty()).isTrue();
 

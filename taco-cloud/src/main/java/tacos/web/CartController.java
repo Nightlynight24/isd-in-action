@@ -17,27 +17,6 @@ import tacos.TacoOrder;
 @SessionAttributes("tacoOrder")
 public class CartController {
 
-<<<<<<< HEAD
-    @ModelAttribute(name = "tacoOrder")
-    public TacoOrder order() {
-        return new TacoOrder();
-    }
-
-    @GetMapping
-    public String showCart(@ModelAttribute("tacoOrder") TacoOrder tacoOrder) {
-        log.info("Viewing cart with {} tacos", tacoOrder.getTacos().size());
-        return "cart";
-    }
-
-    @PostMapping("/remove")
-    public String removeTaco(
-            @RequestParam("index") int index,
-            @ModelAttribute("tacoOrder") TacoOrder tacoOrder) {
-        tacoOrder.removeTaco(index);
-        log.info("Removed taco at index {}. Remaining: {}", index, tacoOrder.getTacos().size());
-        return "redirect:/cart";
-    }
-=======
   @ModelAttribute(name = "tacoOrder")
   public TacoOrder order() {
     return new TacoOrder();
@@ -57,5 +36,4 @@ public class CartController {
     log.info("Removed taco at index {}. Remaining: {}", index, tacoOrder.getTacos().size());
     return "redirect:/cart";
   }
->>>>>>> a3a44c001c9401a2dcd2b041b1e0944a7139bdf9
 }
