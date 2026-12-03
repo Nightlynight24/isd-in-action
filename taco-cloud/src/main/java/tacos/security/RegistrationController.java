@@ -11,11 +11,10 @@ import tacos.data.UserRepository;
 @RequestMapping("/register")
 public class RegistrationController {
 
-  private UserRepository userRepo;
-  private PasswordEncoder passwordEncoder;
+  private final UserRepository userRepo;
+  private final PasswordEncoder passwordEncoder;
 
-  public RegistrationController(
-      UserRepository userRepo, PasswordEncoder passwordEncoder) {
+  public RegistrationController(UserRepository userRepo, PasswordEncoder passwordEncoder) {
     this.userRepo = userRepo;
     this.passwordEncoder = passwordEncoder;
   }
@@ -30,5 +29,4 @@ public class RegistrationController {
     userRepo.save(form.toUser(passwordEncoder));
     return "redirect:/login";
   }
-
 }
